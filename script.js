@@ -6,7 +6,27 @@
   const publishButton = document.getElementById('publishButton');
   const toastContainer = document.getElementById('toastContainer');
   const toastTriggers = document.querySelectorAll('[data-toast-trigger="true"]');
+
   const courseFormat = document.getElementById('courseFormat');
+
+  // Top menu items to hide in Asset mode
+  const menuItemsToHide = [
+    'Create Course',
+    'Adaptive',
+    'Knowledge Check',
+    'Disclosure',
+    'Gamification',
+    'Features',
+  ];
+  const navMenuLinks = Array.from(document.querySelectorAll('.product-nav .tab'));
+
+  function updateTopMenuForAssetMode(isAsset) {
+    navMenuLinks.forEach(link => {
+      if (menuItemsToHide.includes(link.textContent.trim())) {
+        link.classList.toggle('hidden', isAsset);
+      }
+    });
+  }
 
   // Elements toggled when "Asset" format is selected
   const themeSection = document.getElementById('themeSection');
@@ -213,11 +233,16 @@
     mobileReadySelect.addEventListener('change', updateAssetUpload);
   }
 
+
   if (courseFormat) {
     courseFormat.addEventListener('change', () => {
-      applyAssetMode(courseFormat.value === 'Asset');
+      const isAsset = courseFormat.value === 'Asset';
+      applyAssetMode(isAsset);
       updateAssetUpload();
+      updateTopMenuForAssetMode(isAsset);
     });
+    // Initial state on load
+    updateTopMenuForAssetMode(courseFormat.value === 'Asset');
   }
 
   courseCards.forEach((card) => {
