@@ -10,6 +10,7 @@
     <header class="top-header" role="banner">
       <div class="header-brand">eDesign</div>
       <div class="header-actions">
+        <button type="button" class="btn btn-temp-kc" id="tempInlineKCButton">TEMP: Open Inline KC</button>
         <button type="button" class="btn btn-ghost">Check In</button>
         <button type="button" class="btn btn-ghost">Revert</button>
         <div class="dropdown" id="publishDropdown">
@@ -22,22 +23,22 @@
             <button type="button" role="menuitem">Export Package</button>
           </div>
         </div>
-        <span class="username">Ed Hickey5</span>
+        <span class="username">Ed Hickey6</span>
       </div>
     </header>
 
     <nav class="product-nav" aria-label="Product sections">
-      <a href="#" class="tab active">Getting Started</a>
+      <a href="#" class="tab active" data-view="getting-started">Getting Started</a>
       <a href="#" class="tab">Create Course</a>
       <a href="#" class="tab">Adaptive</a>
-      <a href="#" class="tab">Knowledge Check</a>
+      <a href="#" class="tab" data-view="knowledge-check">Knowledge Check</a>
       <a href="#" class="tab">Disclosure</a>
       <a href="#" class="tab">Gamification</a>
       <a href="#" class="tab">Features</a>
       <a href="#" class="tab">History</a>
     </nav>
 
-    <main class="page" id="main-content">
+    <main class="page view-section" id="main-content" data-page-view="getting-started">
       <div class="layout-grid">
         <section class="panel main-panel" aria-labelledby="course-info-title">
           <h1 id="course-info-title">Course Information</h1>
@@ -299,6 +300,319 @@
         </aside>
       </div>
     </main>
+
+    <main class="page kc-page hidden" id="knowledge-check-content" aria-labelledby="knowledge-check-title">
+      <section class="kc-shell">
+        <div class="kc-breadcrumb">Code of Conduct</div>
+        <div class="kc-heading-row">
+          <h1 id="knowledge-check-title">Knowledge Check</h1>
+          <button type="button" class="kc-configuration-link" id="kcConfigurationButton" aria-haspopup="dialog">
+            <span aria-hidden="true">⚙</span> Configuration
+          </button>
+        </div>
+
+        <div class="kc-enable-row">
+          <div class="kc-label-with-help">
+            <span>Do you want enable the Knowledge Check option for this course?</span>
+            <span class="kc-help" title="Turns the course Knowledge Check on or off." aria-label="Help: turns the course Knowledge Check on or off">?</span>
+          </div>
+          <button type="button" class="kc-switch" id="kcEnabledSwitch" aria-pressed="false" data-state="off">
+            <span class="kc-switch-text">No</span><span class="kc-switch-knob" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div id="kcEnabledContent" class="hidden">
+          <nav class="kc-step-navigation" aria-label="Knowledge Check sections">
+            <button type="button" class="kc-step-button is-active" data-kc-step="introduction" aria-controls="kcStepIntroduction" aria-current="step">
+              <span class="kc-step-title">1 Introduction</span>
+              <span class="kc-step-marker" aria-hidden="true">1</span>
+            </button>
+            <button type="button" class="kc-step-button" data-kc-step="questions" aria-controls="kcStepQuestions">
+              <span class="kc-step-title">2 Questions</span>
+              <span class="kc-step-marker" aria-hidden="true">2</span>
+            </button>
+            <button type="button" class="kc-step-button" data-kc-step="closing" aria-controls="kcStepClosing">
+              <span class="kc-step-title">3 Closing Messages</span>
+              <span class="kc-step-marker" aria-hidden="true">3</span>
+            </button>
+          </nav>
+
+          <div class="kc-step-panel" id="kcStepIntroduction" role="region" aria-labelledby="kcIntroductionHeading">
+            <h2 id="kcIntroductionHeading" class="visually-hidden">Introduction</h2>
+            <section class="kc-section" aria-labelledby="kc-background-title">
+              <h2 id="kc-background-title">Background Image</h2>
+              <div class="kc-background-grid">
+                <div class="kc-image-column">
+                  <div class="kc-image-label">Desktop &amp; Tablet<br /><span>(Landscape)</span></div>
+                  <div class="kc-image-size">1920x1080px</div>
+                  <button type="button" class="kc-image-slot" data-kc-upload="landscape" aria-label="Choose landscape background image">
+                    <span aria-hidden="true">▧</span>
+                    <small>Choose image</small>
+                  </button>
+                </div>
+                <div class="kc-image-column">
+                  <div class="kc-image-label">Mobile &amp; Tablet<br /><span>(Portrait)</span></div>
+                  <div class="kc-image-size">680x260px</div>
+                  <button type="button" class="kc-image-slot" data-kc-upload="portrait" aria-label="Choose portrait background image">
+                    <span aria-hidden="true">▧</span>
+                    <small>Choose image</small>
+                  </button>
+                </div>
+                <div class="kc-image-copy">
+                  <div class="field">
+                    <label for="kcImageDescription">Image Description</label>
+                    <textarea id="kcImageDescription" rows="3" placeholder="Enter Image Description Here"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="kcAlternateText">Alternate Text</label>
+                    <input id="kcAlternateText" type="text" placeholder="Enter Alternate Text Here" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="kc-section" aria-labelledby="kc-content-title">
+              <h2 id="kc-content-title">Content</h2>
+              <div class="field">
+                <label for="kcTitleInput">Knowledge Check Title</label>
+                <input id="kcTitleInput" type="text" placeholder="Enter Knowledge Title" />
+              </div>
+              <div class="field">
+                <label for="kcWelcomeTitle">Welcome Page Title</label>
+                <input id="kcWelcomeTitle" type="text" placeholder="Enter Welcome Page Title" />
+              </div>
+            </section>
+          </div>
+
+          <div class="kc-step-panel hidden" id="kcStepQuestions" role="region" aria-labelledby="kcQuestionsHeading">
+            <section class="kc-section" aria-labelledby="kcQuestionsHeading">
+              <h2 id="kcQuestionsHeading">Questions</h2>
+              <div class="kc-question-toolbar">
+                <span id="kcQuestionCount" class="kc-question-count" aria-live="polite">0 Questions</span>
+                <div class="kc-question-actions">
+                  <button type="button" class="kc-add-group hidden" id="kcAddGroup">+ <span>Add Group</span></button>
+                  <button type="button" class="kc-add-question hidden" id="kcAddQuestion">+ <span>Add Question</span></button>
+                </div>
+              </div>
+              <div id="kcQuestionGroups" class="kc-question-groups"></div>
+              <h3 class="kc-question-list-title">Ungrouped Questions</h3>
+              <div id="kcQuestionList" class="kc-question-list" aria-label="Ungrouped questions"></div>
+              <div class="kc-question-bottom-actions">
+                <button type="button" class="kc-add-question hidden" id="kcAddQuestionBottom">+ <span>Add Question</span></button>
+              </div>
+            </section>
+          </div>
+
+          <div class="kc-step-panel hidden" id="kcStepClosing" role="region" aria-labelledby="kc-message-title">
+            <section class="kc-section" aria-labelledby="kc-message-title">
+              <h2 id="kc-message-title">End of Course Message</h2>
+              <div class="kc-message-card kc-message-pass">
+                <div class="kc-message-heading"><span class="kc-status-icon" aria-hidden="true">✓</span> Passed Knowledge Check Message <span class="kc-help" title="Message displayed after the learner passes the Knowledge Check.">?</span></div>
+                <label for="kcPassedMessage">Message Text</label>
+                <textarea id="kcPassedMessage" rows="3"></textarea>
+              </div>
+              <div class="kc-message-card kc-message-fail">
+                <div class="kc-message-heading"><span class="kc-status-icon" aria-hidden="true">×</span> Failed Knowledge Check Message <span class="kc-help" title="Message displayed after the learner fails the Knowledge Check.">?</span></div>
+                <label for="kcFailedMessage">Message Text</label>
+                <textarea id="kcFailedMessage" rows="3"></textarea>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="kc-modal-backdrop hidden" id="kcSettingsModal" role="presentation">
+      <section class="kc-dialog kc-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="kcSettingsTitle">
+        <div class="kc-settings-header">
+          <div>
+            <div class="kc-dialog-eyebrow">Code of Conduct</div>
+            <h2 id="kcSettingsTitle">Knowledge Check Settings</h2>
+          </div>
+          <button type="button" class="kc-dialog-close" id="kcSettingsClose" aria-label="Close settings">×</button>
+        </div>
+        <div class="kc-settings-body">
+          <div class="field">
+            <label for="kcType">Knowledge Check Type</label>
+            <select id="kcType" name="kcType">
+              <option selected>From lesson</option>
+              <option>Inline</option>
+            </select>
+          </div>
+
+          <div class="kc-setting-row">
+            <div class="kc-label-with-help">
+              <span>Do you want to customize the Knowledge Configuration?</span>
+              <span class="kc-help" title="Enables the additional Knowledge Check behaviour settings.">?</span>
+            </div>
+            <button type="button" class="kc-switch" id="kcCustomizeSwitch" aria-pressed="false" data-state="off"><span class="kc-switch-text">No</span><span class="kc-switch-knob" aria-hidden="true"></span></button>
+          </div>
+
+          <div id="kcAdvancedSettings" class="hidden">
+            <div class="kc-setting-row">
+              <div class="kc-label-with-help"><span>Do you want to present Knowledge Check question in random order?</span><span class="kc-help" title="Randomises the order in which Knowledge Check questions are presented.">?</span></div>
+              <button type="button" class="kc-switch" id="kcRandomSwitch" aria-pressed="false" data-state="off"><span class="kc-switch-text">No</span><span class="kc-switch-knob" aria-hidden="true"></span></button>
+            </div>
+
+            <div id="kcPoolingSetting" class="hidden">
+              <div class="kc-setting-row">
+                <div class="kc-label-with-help"><span>Do you want to use question pooling?</span><span class="kc-help" title="Selects a subset of questions from the available Knowledge Check question pool.">?</span></div>
+                <button type="button" class="kc-switch" id="kcPoolingSwitch" aria-pressed="false" data-state="off"><span class="kc-switch-text">No</span><span class="kc-switch-knob" aria-hidden="true"></span></button>
+              </div>
+              <div id="kcPoolingDetails" class="kc-dependent-block hidden">
+                <div class="kc-inline-setting">
+                  <label for="kcPoolCount">How many questions does the learner needs to take?</label>
+                  <div class="kc-number-with-total"><input id="kcPoolCount" type="number" min="1" max="99" value="99" /><span>of 99</span></div>
+                </div>
+                <div class="kc-inline-setting">
+                  <div class="kc-label-with-help"><span>Do you want pooling applied once per user?</span><span class="kc-help" title="Keeps the same selected question pool for the learner on later attempts.">?</span></div>
+                  <button type="button" class="kc-switch" id="kcPoolOnceSwitch" aria-pressed="false" data-state="off"><span class="kc-switch-text">No</span><span class="kc-switch-knob" aria-hidden="true"></span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="kc-setting-row">
+              <div class="kc-label-with-help"><span>Do you want to limit the number of times that learners can attempt to pass the Knowledge Check?</span><span class="kc-help" title="Controls how many retry attempts a learner is allowed.">?</span></div>
+              <button type="button" class="kc-switch" id="kcLimitAttemptsSwitch" aria-pressed="false" data-state="off"><span class="kc-switch-text">No</span><span class="kc-switch-knob" aria-hidden="true"></span></button>
+            </div>
+            <div id="kcRetrySetting" class="kc-dependent-block hidden">
+              <div class="kc-inline-setting kc-retry-setting">
+                <label for="kcRetryAttempts">Allowed number of retry attempts</label>
+                <select id="kcRetryAttempts">
+                  <option selected>Until learner passes</option>
+                  <option>1 retry</option>
+                  <option>2 retries</option>
+                  <option>3 retries</option>
+                  <option>5 retries</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="kc-setting-row">
+              <div class="kc-label-with-help"><span>Do you want to allow learners to retake only incorrectly answered questions?</span><span class="kc-help" title="Allow user to only retake questions they got wrong previously.">?</span></div>
+              <button type="button" class="kc-switch" id="kcRetakeWrongSwitch" aria-pressed="false" data-state="off"><span class="kc-switch-text">No</span><span class="kc-switch-knob" aria-hidden="true"></span></button>
+            </div>
+          </div>
+
+          <div class="field kc-tags-field">
+            <label for="kcTags">Tags</label>
+            <textarea id="kcTags" rows="3" placeholder="Add a tag"></textarea>
+          </div>
+
+          <div class="kc-display-settings" aria-label="Knowledge Check display settings">
+            <div class="kc-setting-row"><span>Show Question Number &amp; Label in Introduction Page</span><button type="button" class="kc-switch is-on" aria-pressed="true" data-state="on"><span class="kc-switch-text">Yes</span><span class="kc-switch-knob" aria-hidden="true"></span></button></div>
+            <div class="kc-setting-row"><span>Show Passing Score Number &amp; Label in Intro Page</span><button type="button" class="kc-switch is-on" aria-pressed="true" data-state="on"><span class="kc-switch-text">Yes</span><span class="kc-switch-knob" aria-hidden="true"></span></button></div>
+            <div class="kc-setting-row"><span>Show Question Number &amp; Label in Question Page</span><button type="button" class="kc-switch is-on" aria-pressed="true" data-state="on"><span class="kc-switch-text">Yes</span><span class="kc-switch-knob" aria-hidden="true"></span></button></div>
+            <div class="kc-setting-row"><span>Show Question mark icon in Question Page</span><button type="button" class="kc-switch is-on" aria-pressed="true" data-state="on"><span class="kc-switch-text">Yes</span><span class="kc-switch-knob" aria-hidden="true"></span></button></div>
+            <div class="kc-setting-row"><span>Show Graph &amp; Passing Score Number icon &amp; Label in Question Page</span><button type="button" class="kc-switch is-on" aria-pressed="true" data-state="on"><span class="kc-switch-text">Yes</span><span class="kc-switch-knob" aria-hidden="true"></span></button></div>
+            <div class="kc-setting-row"><span>Show Graph &amp; Passing Score Number icon &amp; Label in Result Page</span><button type="button" class="kc-switch is-on" aria-pressed="true" data-state="on"><span class="kc-switch-text">Yes</span><span class="kc-switch-knob" aria-hidden="true"></span></button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <div class="kc-modal-backdrop hidden" id="kcQuestionEditorModal" role="presentation">
+      <section class="kc-dialog kc-question-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="kcQuestionEditorTitle">
+        <div class="kc-question-editor-header">
+          <h2 id="kcQuestionEditorTitle">Add Question</h2>
+          <button type="button" class="kc-dialog-close" id="kcQuestionEditorClose" aria-label="Close question editor">×</button>
+        </div>
+        <div class="kc-question-editor-body">
+          <div id="kcQuestionNumberLabel" class="kc-question-number-label">Question Number 1</div>
+
+          <div class="field kc-question-text-editor">
+            <label for="kcQuestionText">Question Text</label>
+            <div class="kc-rich-toolbar" aria-hidden="true">
+              <span>✂</span><span>▣</span><span>📋</span><span><b>B</b></span><span><i>I</i></span><span><u>U</u></span>
+              <span>≡</span><span>☷</span><span>Styles</span><span>Normal</span><span>Font</span><span>Size</span><span>↶</span><span>↷</span>
+            </div>
+            <textarea id="kcQuestionText" rows="4" placeholder="Enter question text"></textarea>
+            <p class="kc-validation-message" id="kcQuestionTextValidation">Question Text is required</p>
+          </div>
+
+          <div class="field">
+            <label for="kcQuestionResponseType">Response Type</label>
+            <select id="kcQuestionResponseType">
+              <option value="single">◉ Learners can select only one answer</option>
+              <option value="multiple">◉ Learners can select multiple answers</option>
+              <option value="likert">Likert</option>
+            </select>
+          </div>
+
+          <div class="field hidden" id="kcLikertOptionCountField">
+            <label for="kcLikertOptionCount">Number of Options</label>
+            <select id="kcLikertOptionCount">
+              <option value="3" selected>3 options</option>
+              <option value="5">5 options</option>
+              <option value="7">7 options</option>
+            </select>
+          </div>
+
+          <div class="kc-answer-editor-section">
+            <div class="kc-answer-editor-title">Answer Options</div>
+            <p class="helper-text" id="kcCorrectAnswerHint">Check one or more answer options to mark them as correct</p>
+            <div id="kcAnswerEditorList" class="kc-answer-editor-list"></div>
+          </div>
+
+          <div class="kc-foreground-setting">
+            <div class="kc-setting-row">
+              <span>Do you want to add a foreground image?</span>
+              <button type="button" class="kc-switch" id="kcForegroundImageSwitch" aria-pressed="false" data-state="off">
+                <span class="kc-switch-text">No</span><span class="kc-switch-knob" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="kc-foreground-upload-grid hidden" id="kcForegroundImageFields">
+              <div class="kc-image-column">
+                <div class="kc-image-label">Desktop &amp; Tablet<br /><span>(Landscape)</span></div>
+                <button type="button" class="kc-image-slot kc-foreground-image-slot" data-foreground-slot="desktop" aria-label="Choose desktop foreground image">
+                  <img class="kc-foreground-image-preview hidden" alt="" />
+                  <span aria-hidden="true">▧</span>
+                  <small>Choose image</small>
+                </button>
+                <input type="file" class="visually-hidden" id="kcDesktopForegroundInput" accept="image/*" aria-hidden="true" />
+              </div>
+              <div class="kc-image-column">
+                <div class="kc-image-label">Mobile &amp; Tablet<br /><span>(Portrait)</span></div>
+                <button type="button" class="kc-image-slot kc-foreground-image-slot" data-foreground-slot="mobile" aria-label="Choose mobile foreground image">
+                  <img class="kc-foreground-image-preview hidden" alt="" />
+                  <span aria-hidden="true">▧</span>
+                  <small>Choose image</small>
+                </button>
+                <input type="file" class="visually-hidden" id="kcMobileForegroundInput" accept="image/*" aria-hidden="true" />
+              </div>
+              <div class="kc-image-copy kc-foreground-copy">
+                <div class="field">
+                  <label for="kcForegroundDescription">Image Description</label>
+                  <textarea id="kcForegroundDescription" rows="3" placeholder="Enter Image Description Here"></textarea>
+                </div>
+                <div class="field">
+                  <label for="kcForegroundAltText">Alternate Text</label>
+                  <input id="kcForegroundAltText" type="text" placeholder="Enter Alternate Text Here" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="kc-modal-backdrop hidden" id="kcGroupDeleteModal" role="presentation">
+      <section class="kc-dialog kc-group-delete-dialog" role="alertdialog" aria-modal="true" aria-labelledby="kcGroupDeleteTitle" aria-describedby="kcGroupDeleteMessage">
+        <h2 id="kcGroupDeleteTitle">Delete group?</h2>
+        <p id="kcGroupDeleteMessage">Are you sure you want to delete this group? The questions it contains will move to the ungrouped questions area.</p>
+        <div class="kc-group-delete-actions">
+          <button type="button" class="btn btn-ghost" id="kcGroupDeleteCancel">Cancel</button>
+          <button type="button" class="btn kc-group-delete-confirm" id="kcGroupDeleteConfirm">Delete</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="kc-saving-overlay hidden" id="kcSavingOverlay" aria-live="polite" aria-label="Saving data">
+      <div class="kc-saving-mark" aria-hidden="true">⬡</div>
+      <div>Saving Data<span class="kc-saving-dots">. . .</span></div>
+    </div>
+
 
     <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
